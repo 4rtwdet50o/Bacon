@@ -16,11 +16,15 @@ npm start
 Open `http://localhost:4173`. Use `Ctrl/Cmd + L` to focus the address bar and
 `Ctrl/Cmd + T` to open a private tab.
 
-## Hosted demo
+## Publish a hosted demo
 
-The static browser interface and local search index are published at
-https://4rtwdet50o.github.io/Bacon/. GitHub Pages deploys the app and search index
-when changes are pushed to `main`; the raw Wikimedia source dump is not included.
+GitHub Pages can serve the static browser interface and local search index at
+https://4rtwdet50o.github.io/Bacon/. Before the first deployment, enable it in the
+repository's **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+Then run **Deploy Bacon to GitHub Pages** from the Actions tab; later pushes to
+`main` deploy automatically. The deployment includes the browser app and search
+index, not the raw Wikimedia source dump.
+
 The hosted site is a web demo. To replace Chrome's New Tab page or use the extension
 controls, load the repository as an unpacked Chrome extension.
 
