@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Bacon Private Browser",
+  "version": "1.0.0",
+  "description": "A private browser that blocks other Chrome extensions.",
+  "incognito": "split",
+  "permissions": [
+    "management"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "extension/background.js",
+    "type": "module"
+  },
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; frame-src http://* https://* data:"
+  }
+}

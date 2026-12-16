@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f0" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src http: https: data:; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <title>Bacon — Private Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="browser-shell">
+      <header class="chrome">
+        <div class="window-controls" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="tabs-row">
+          <div id="tabs" class="tabs" role="tablist" aria-label="Open tabs"></div>
+          <button id="new-tab" class="icon-button new-tab" type="button" aria-label="New private tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="nav-actions">
+            <button id="back" class="icon-button" type="button" aria-label="Go back">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="forward" class="icon-button" type="button" aria-label="Go forward">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button id="reload" class="icon-button" type="button" aria-label="Reload page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+            </button>
+          </div>
+
+          <form id="address-form" class="address-form">
+            <span class="secure-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>
+            </span>
+            <input id="address" type="text" autocomplete="off" spellcheck="false"
+              aria-label="Address or search" placeholder="Search Bacon or enter address" />
+            <button id="clear-address" class="clear-address" type="button" aria-label="Clear address">×</button>
+          </form>
+
+          <div class="toolbar-actions">
+            <button id="bookmark" class="icon-button" type="button" aria-label="Bookmark page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+            </button>
+            <button id="privacy" class="privacy-button" type="button" aria-label="Privacy dashboard">
+              <span class="shield">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.3c0 4.7 3.2 8.9 7.5 9.7 4.3-.8 7.5-5 7.5-9.7V6z"/><path d="m8.7 12 2.1 2.1 4.6-4.6"/></svg>
+              </span>
+              <span id="blocked-count">0</span>
+            </button>
+            <button id="menu" class="icon-button" type="button" aria-label="Browser menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section id="content" class="content" aria-live="polite">
+        <div id="home" class="home">
+          <div class="home-topline">
+            <span class="status-dot"></span>
+            Private session
+            <span class="topline-divider"></span>
+            Nothing is saved
+          </div>
+
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 52 52"><path d="M26 4 8 11v13c0 11 7.2 20.2 18 24 10.8-3.8 18-13 18-24V11z"/><path d="m17 27 6 6 13-14"/></svg>
+            </div>
+            <div>
+              <p class="eyebrow">BACON PRIVATE</p>
+              <h1>Browse without<br />leaving a trace.</h1>
+            </div>
+          </div>
+
+          <form id="home-search" class="home-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="home-query" type="text" autocomplete="off" spellcheck="false"
+              placeholder="Search Bacon's offline index or enter an address" aria-label="Search Bacon's offline index or enter an address" />
+            <button type="submit">Search <span>→</span></button>
+          </form>
+
+          <p class="search-privacy-note">Searches run locally against Bacon's bundled index. Your queries are not sent to a search provider.</p>
+
+          <div class="quick-section">
+            <div class="section-heading">
+              <span>Quick access</span>
+              <button id="edit-shortcuts" type="button">Edit</button>
+            </div>
+            <div id="quick-links" class="quick-links"></div>
+          </div>
+
+          <div class="privacy-strip">
+            <div class="privacy-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.8 8.2 7 9.5 4.2-1.3 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <strong>Protection is active</strong>
+              <p>Trackers, cookies and fingerprints are blocked in this session.</p>
+            </div>
+            <button id="privacy-details" type="button">View details <span>→</span></button>
+          </div>
+        </div>
+
+        <section id="search-results" class="search-results-view" aria-live="polite" hidden></section>
+
+        <div id="web-view" class="web-view" hidden>
+          <iframe id="page-frame" title="Private browser page" referrerpolicy="no-referrer"
+            sandbox="allow-forms allow-modals allow-popups allow-same-origin allow-scripts"></iframe>
+          <div id="frame-notice" class="frame-notice" hidden>
+            <div>
+              <strong>This site cannot be embedded.</strong>
+              <p>Some websites block browser previews. Open it in a separate private window instead.</p>
+              <button id="open-external" type="button">Open in private window</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="privacy-panel" class="popover privacy-panel" hidden>
+        <div class="popover-heading">
+          <div>
+            <p class="eyebrow">SESSION SHIELD</p>
+            <h2>Privacy dashboard</h2>
+          </div>
+          <button id="close-panel" class="icon-button" type="button" aria-label="Close privacy dashboard">×</button>
+        </div>
+        <div class="score">
+          <span class="score-ring">
+            <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17"/><circle cx="21" cy="21" r="17"/></svg>
+            <strong>100</strong>
+          </span>
+          <div><strong>Strong protection</strong><p>All privacy layers are active.</p></div>
+        </div>
+        <div class="protection-list">
+          <div><span>✓</span><p><strong>Tracker blocking</strong><small>Ads and trackers blocked</small></p></div>
+          <div><span>✓</span><p><strong>Cookie isolation</strong><small>Session-only cookies</small></p></div>
+          <div><span>✓</span><p><strong>Fingerprint protection</strong><small>Identity data masked</small></p></div>
+          <div id="extension-shield" hidden><span>✓</span><p><strong>Chrome extension lock</strong><small id="extension-status">Checking...</small></p></div>
+        </div>
+        <button id="clear-session" class="clear-session" type="button">Clear this session</button>
+      </aside>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
